@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftAid - Emergency Contacts</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            align-items: flex-start;
+            padding-top: 40px;
+        }
+        .contacts-container {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .contacts-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+        .contacts-header h1 {
+            color: white;
+            margin: 0;
+        }
+        .contact-list {
+            margin-top: 30px;
+        }
+        .contact-item {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .contact-info h3 {
+            margin: 0 0 8px 0;
+            color: #333;
+        }
+        .contact-info p {
+            margin: 4px 0;
+            color: #666;
+            font-size: 14px;
+        }
+        .contact-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .btn-edit, .btn-delete {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .btn-edit {
+            background: #667eea;
+            color: white;
+        }
+        .btn-edit:hover {
+            background: #5568d3;
+        }
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+        }
+        .btn-delete:hover {
+            background: #c0392b;
+        }
+        .contact-form {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .contact-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .contact-actions {
+                width: 100%;
+                margin-top: 15px;
+            }
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container contacts-container">
+        <div class="contacts-header">
+            <h1>Emergency Contacts</h1>
+            <div>
+                <button onclick="logout()" class="btn" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid white;">Logout</button>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <h2 id="formTitle">Add Emergency Contact</h2>
+            <form id="contactForm">
+                <input type="hidden" id="contactId">
+                
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                    <small class="error-message" id="fullNameError"></small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                        <small class="error-message" id="phoneError"></small>
+                        <small class="help-text">Format: +1234567890 or (123) 456-7890</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email (Optional)</label>
+                        <input type="email" id="email" name="email">
+                        <small class="error-message" id="emailError"></small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="relationship">Relationship (Optional)</label>
+                    <input type="text" id="relationship" name="relationship" placeholder="e.g., Family, Friend, Doctor">
+                    <small class="error-message" id="relationshipError"></small>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">Add Contact</button>
+                    <button type="button" class="btn" id="cancelBtn" style="display: none; background: #ccc; color: #333;" onclick="cancelEdit()">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="contact-list">
+            <h2>Your Contacts</h2>
+            <div id="contactsList">
+                <div class="loading">Loading contacts...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/contacts.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftAid - Responder Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responder-dashboard.css">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">◉</span>
+                    <div class="logo-text">
+                        <h1>SwiftAid</h1>
+                        <p>Emergency Response</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" id="navDashboard">
+                    <span class="nav-icon">◉</span>
+                    <span class="nav-text">Dashboard</span>
+                </button>
+                <button class="nav-item" id="navPerformance">
+                    <span class="nav-icon">▦</span>
+                    <span class="nav-text">Today's Performance</span>
+                </button>
+                <button class="nav-item" id="navEarnings">
+                    <span class="nav-icon">$</span>
+                    <span class="nav-text">Earnings</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logoutBtn">
+                    <span class="logout-icon">›</span>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <div id="dashboardView" class="content-section active">
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <div class="profile-left">
+                        <div class="avatar" id="avatar">
+                            <span id="avatarInitial">D</span>
+                        </div>
+                        <div class="profile-info">
+                            <h2 id="responderName">Dr. James Mwangi</h2>
+                            <p id="responderRole">Medical Emergency</p>
+                            <div class="profile-stats">
+                                <span class="stat-item">
+                                    <span class="stat-icon">★</span>
+                                    <span id="rating">4.8</span>
+                                </span>
+                                <span class="stat-separator">•</span>
+                                <span class="stat-item">
+                                    <span id="totalJobs">247</span> jobs
+                                </span>
+                                <span class="stat-separator">•</span>
+                                <span class="stat-item" id="expertLevel">Expert</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-right">
+                        <div class="status-indicator">
+                            <span class="status-dot online" id="statusDot"></span>
+                            <span id="statusText">Online</span>
+                        </div>
+                        <div class="notification-bell" id="notificationBell">
+                            <span class="bell-icon">◉</span>
+                            <span class="notification-badge" id="notificationCount" style="display: none;">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Emergency Alerts -->
+                <div class="alerts-section">
+                    <div class="section-header">
+                        <h2>Active Emergency Alerts</h2>
+                        <div class="live-indicator">
+                            <span class="live-dot"></span>
+                            <span>Live</span>
+                        </div>
+                    </div>
+                    <div id="alertsCount" class="alerts-count">(0 available)</div>
+                    <div id="activeAlerts" class="alerts-list">
+                        <!-- Alerts will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Today's Performance View -->
+            <div id="performanceView" class="content-section">
+                <div class="page-header">
+                    <h2>Today's Performance</h2>
+                </div>
+                <div id="performanceContent" class="performance-grid">
+                    <!-- Performance metrics will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Earnings View -->
+            <div id="earningsView" class="content-section">
+                <div class="page-header">
+                    <h2>Earnings</h2>
+                </div>
+                <div id="earningsContent">
+                    <!-- Earnings will be loaded here -->
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="messageContainer" class="message-container"></div>
+
+    <script src="js/responder-dashboard.js"></script>
+</body>
+</html>
+

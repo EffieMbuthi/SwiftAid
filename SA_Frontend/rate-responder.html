@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftAid - Rate Responder</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/rating.css">
+</head>
+<body class="rating-page">
+    <div class="rating-container">
+        <div class="rating-card">
+            <div class="rating-header">
+                <h1>Rate Your Experience</h1>
+                <p>How was your emergency response service?</p>
+            </div>
+
+            <div id="responderInfo" class="responder-info">
+                <div class="responder-avatar">
+                    <span id="responderInitial">R</span>
+                </div>
+                <div class="responder-details">
+                    <h2 id="responderName">Responder Name</h2>
+                    <p id="emergencyType">Emergency Type</p>
+                </div>
+            </div>
+
+            <form id="ratingForm">
+                <input type="hidden" id="assignmentId" name="assignmentId">
+                <input type="hidden" id="emergencyId" name="emergencyId">
+                <input type="hidden" id="responderId" name="responderId">
+
+                <div class="rating-section">
+                    <label>Your Rating</label>
+                    <div class="star-rating" id="starRating">
+                        <span class="star" data-rating="1">★</span>
+                        <span class="star" data-rating="2">★</span>
+                        <span class="star" data-rating="3">★</span>
+                        <span class="star" data-rating="4">★</span>
+                        <span class="star" data-rating="5">★</span>
+                    </div>
+                    <input type="hidden" id="rating" name="rating" required>
+                    <small class="error-message" id="ratingError"></small>
+                </div>
+
+                <div class="comment-section">
+                    <label for="comment">Your Feedback (Optional)</label>
+                    <textarea 
+                        id="comment" 
+                        name="comment" 
+                        rows="4" 
+                        placeholder="Tell us about your experience..."
+                    ></textarea>
+                </div>
+
+                <div id="ratingStatus" class="rating-status" style="display: none;"></div>
+
+                <button type="submit" class="btn-submit" id="submitRatingBtn">
+                    Submit Rating
+                </button>
+            </form>
+
+            <div class="rating-actions">
+                <a href="dashboard.html" class="btn-skip">Skip for Now</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/rating.js"></script>
+</body>
+</html>
+

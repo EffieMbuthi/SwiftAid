@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftAid - Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin-dashboard.css">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">◉</span>
+                    <div class="logo-text">
+                        <h1>SwiftAid</h1>
+                        <p>Admin Panel</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" id="navDashboard">
+                    <span class="nav-icon">◉</span>
+                    <span class="nav-text">Dashboard</span>
+                </button>
+                <button class="nav-item" id="navUsers">
+                    <span class="nav-icon">◉</span>
+                    <span class="nav-text">Users</span>
+                </button>
+                <button class="nav-item" id="navResponders">
+                    <span class="nav-icon">◉</span>
+                    <span class="nav-text">Responders</span>
+                </button>
+                <button class="nav-item" id="navEmergencies">
+                    <span class="nav-icon">⚠</span>
+                    <span class="nav-text">Emergencies</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logoutBtn">
+                    <span class="logout-icon">›</span>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div>
+                    <h2 id="welcomeMessage">Welcome, Admin!</h2>
+                    <p>System Administration Dashboard</p>
+                </div>
+                <div class="system-status-indicator">
+                    <span class="status-icon">▦</span>
+                    <span id="systemStatusText">All Systems Operational</span>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <div id="dashboardView" class="content-section active">
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon users-icon">◉</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Total Users</div>
+                            <div class="stat-value" id="totalUsers">0</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon responders-icon">◉</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Total Responders</div>
+                            <div class="stat-value" id="totalResponders">0</div>
+                            <div class="stat-sublabel">Verified: <span id="verifiedResponders">0</span></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon emergencies-icon">⚠</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Total Emergencies</div>
+                            <div class="stat-value" id="totalEmergencies">0</div>
+                            <div class="stat-sublabel">Today: <span id="todayEmergencies">0</span></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon response-icon">▦</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Avg Response Time</div>
+                            <div class="stat-value" id="avgResponseTime">--</div>
+                            <div class="stat-sublabel">Minutes</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Status Breakdown -->
+                <div class="status-breakdown">
+                    <h3>Emergency Status</h3>
+                    <div class="status-cards">
+                        <div class="status-card pending">
+                            <div class="status-value" id="pendingEmergencies">0</div>
+                            <div class="status-label">Pending</div>
+                        </div>
+                        <div class="status-card in-progress">
+                            <div class="status-value" id="inProgressEmergencies">0</div>
+                            <div class="status-label">In Progress</div>
+                        </div>
+                        <div class="status-card completed">
+                            <div class="status-value" id="completedEmergencies">0</div>
+                            <div class="status-label">Completed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users View -->
+            <div id="usersView" class="content-section">
+                <div class="section-header">
+                    <h2>All Users</h2>
+                    <div class="users-count" id="usersCount">0 users</div>
+                </div>
+                <div id="usersList" class="data-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Emergencies</th>
+                                <th>Joined</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Responders View -->
+            <div id="respondersView" class="content-section">
+                <div class="section-header">
+                    <h2>All Responders</h2>
+                    <div class="responders-count" id="respondersCount">0 responders</div>
+                </div>
+                <div id="respondersList" class="data-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Jobs</th>
+                                <th>Completed</th>
+                                <th>Rating</th>
+                                <th>Joined</th>
+                            </tr>
+                        </thead>
+                        <tbody id="respondersTableBody">
+                            <!-- Responders will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Emergencies View -->
+            <div id="emergenciesView" class="content-section">
+                <div class="section-header">
+                    <h2>All Emergencies</h2>
+                    <div class="emergencies-count" id="emergenciesCount">0 emergencies</div>
+                </div>
+                <div id="emergenciesList" class="data-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>User</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Responder</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="emergenciesTableBody">
+                            <!-- Emergencies will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="messageContainer" class="message-container"></div>
+
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html>
+
+

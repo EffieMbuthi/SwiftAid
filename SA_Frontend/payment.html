@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftAid - Make Payment</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/payment.css">
+</head>
+<body class="payment-page">
+    <div class="payment-container">
+        <div class="payment-header">
+            <h1>Make Payment</h1>
+            <p>Pay securely using M-Pesa</p>
+        </div>
+
+        <div class="payment-card">
+            <form id="paymentForm">
+                <div class="form-group">
+                    <label for="phoneNumber">
+                        <span class="label-icon">☎</span>
+                        M-Pesa Phone Number
+                    </label>
+                    <input 
+                        type="text" 
+                        id="phoneNumber" 
+                        name="phoneNumber" 
+                        placeholder="254712345678"
+                        required
+                        pattern="^254\d{9}$"
+                    >
+                    <small>Format: 254XXXXXXXXX (e.g., 254712345678)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">
+                        <span class="label-icon">$</span>
+                        Amount (KES)
+                    </label>
+                    <input 
+                        type="number" 
+                        id="amount" 
+                        name="amount" 
+                        min="1"
+                        step="1"
+                        placeholder="Enter amount"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="accountReference">
+                        <span class="label-icon">▦</span>
+                        Payment Reference (Optional)
+                    </label>
+                    <input 
+                        type="text" 
+                        id="accountReference" 
+                        name="accountReference" 
+                        placeholder="e.g., Emergency Service Fee"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionDesc">
+                        <span class="label-icon">◉</span>
+                        Transaction Description (Optional)
+                    </label>
+                    <textarea 
+                        id="transactionDesc" 
+                        name="transactionDesc" 
+                        rows="3"
+                        placeholder="Description of this payment"
+                    ></textarea>
+                </div>
+
+                <div id="paymentStatus" class="payment-status" style="display: none;"></div>
+
+                <button type="submit" class="btn-primary" id="payButton">
+                    <span id="payButtonText">Pay with M-Pesa</span>
+                    <span class="icon-send">→</span>
+                    <span id="payButtonLoader" class="loader" style="display: none;"></span>
+                </button>
+            </form>
+
+            <div id="paymentInstructions" class="payment-instructions" style="display: none;">
+                <h3>Payment Instructions</h3>
+                <ol>
+                    <li>Check your phone for an M-Pesa prompt</li>
+                    <li>Enter your M-Pesa PIN when prompted</li>
+                    <li>Wait for confirmation</li>
+                    <li>Your payment status will update automatically</li>
+                </ol>
+                <div class="checkout-info">
+                    <p><strong>Checkout Request ID:</strong> <span id="checkoutRequestID">-</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="payment-actions">
+            <a href="dashboard.html" class="btn-nav">
+                <span class="icon-arrow">←</span>
+                Back to Dashboard
+            </a>
+            <a href="payment-history.html" class="btn-nav">
+                <span class="icon-clock">◷</span>
+                View Payment History
+            </a>
+        </div>
+    </div>
+
+    <script src="js/payment.js"></script>
+</body>
+</html>
+

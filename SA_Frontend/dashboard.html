@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftAid - Emergency Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">◉</span>
+                    <div class="logo-text">
+                        <h1>SwiftAid</h1>
+                        <p>Emergency Response</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" id="navDashboard">
+                    <span class="nav-icon">◉</span>
+                    <span class="nav-text">Dashboard</span>
+                </button>
+                <button class="nav-item" id="navContacts">
+                    <span class="nav-icon">☎</span>
+                    <span class="nav-text">Manage Contacts</span>
+                </button>
+                <a href="payment.html" class="nav-item">
+                    <span class="nav-icon">$</span>
+                    <span class="nav-text">Make Payment</span>
+                </a>
+                <a href="payment-history.html" class="nav-item">
+                    <span class="nav-icon">▦</span>
+                    <span class="nav-text">Payment History</span>
+                </a>
+                <a href="rate-responder.html" class="nav-item" id="navRateResponder">
+                    <span class="nav-icon">★</span>
+                    <span class="nav-text">Rate Responder</span>
+                </a>
+            </nav>
+
+            <div class="quick-stats">
+                <h3>QUICK STATS</h3>
+                <div class="stat-item">
+                    <span class="stat-label">System Status</span>
+                    <span class="stat-value status-active" id="systemStatus">Active</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Response Time</span>
+                    <span class="stat-value" id="responseTime">--</span>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logoutBtn">
+                    <span class="logout-icon">›</span>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div>
+                    <h2 id="welcomeMessage">Welcome, User!</h2>
+                    <p>Emergency Response System Dashboard</p>
+                </div>
+                <div class="system-status-indicator">
+                    <span class="status-icon">▦</span>
+                    <span id="systemStatusText">All Systems Operational</span>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <div id="dashboardView" class="content-section active">
+                <div class="emergency-alert-card" id="sosCard">
+                    <h3>Emergency Alert</h3>
+                    <button id="sosButton" class="sos-button-large">
+                        <div class="sos-icon">⚠</div>
+                        <div class="sos-text-large">EMERGENCY</div>
+                        <div class="sos-subtext">Tap for Help</div>
+                        <div class="sos-pulse-ring"></div>
+                    </button>
+                </div>
+
+                <!-- Emergency Tracking View (shown after emergency is created) -->
+                <div id="emergencyTrackingView" class="emergency-tracking-view" style="display: none;">
+                    <div class="tracking-header">
+                        <h2>Emergency Response in Progress</h2>
+                        <button class="btn-close-tracking" id="closeTrackingBtn">×</button>
+                    </div>
+                    
+                    <div class="tracking-status">
+                        <div class="status-badge" id="trackingStatusBadge">
+                            <span class="status-indicator-dot"></span>
+                            <span id="trackingStatusText">Waiting for responder...</span>
+                        </div>
+                    </div>
+
+                    <div id="responderInfo" class="responder-info-card" style="display: none;">
+                        <h3>Responder Assigned</h3>
+                        <div class="responder-details">
+                            <div class="responder-name" id="responderName">-</div>
+                            <div class="responder-contact">
+                                <span class="contact-label">Phone:</span>
+                                <span class="contact-value" id="responderPhone">-</span>
+                            </div>
+                            <div class="responder-contact">
+                                <span class="contact-label">Email:</span>
+                                <span class="contact-value" id="responderEmail">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="map-container">
+                        <div id="emergencyMap" class="emergency-map">
+                            <!-- Map will be embedded here -->
+                        </div>
+                        <div class="map-legend">
+                            <div class="legend-item">
+                                <span class="legend-marker user-marker">◉</span>
+                                <span>Your Location</span>
+                            </div>
+                            <div class="legend-item" id="responderLegend" style="display: none;">
+                                <span class="legend-marker responder-marker">◉</span>
+                                <span>Responder Location</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contacts View -->
+            <div id="contactsView" class="content-section">
+                <div class="contacts-header-section">
+                    <h2>Emergency Contacts</h2>
+                    <button class="btn btn-primary" id="addContactBtn">
+                        <span>+</span> New Contact
+                    </button>
+                </div>
+
+                <div id="contactsList" class="contacts-list">
+                    <!-- Contacts will be loaded here -->
+                </div>
+
+                <!-- Contact Form Modal -->
+                <div id="contactFormModal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 id="contactFormTitle">Add New Contact</h2>
+                            <button class="modal-close" id="closeContactModal">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="contactForm">
+                                <input type="hidden" id="contactId" name="contactId">
+                                
+                                <div class="form-group">
+                                    <label for="fullName">Full Name *</label>
+                                    <input type="text" id="fullName" name="fullName" required>
+                                    <small class="error-message" id="fullNameError"></small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="phone">Phone *</label>
+                                    <input type="tel" id="phone" name="phone" required>
+                                    <small class="error-message" id="phoneError"></small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email">
+                                    <small class="error-message" id="emailError"></small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="relationship">Relationship</label>
+                                    <input type="text" id="relationship" name="relationship">
+                                    <small class="error-message" id="relationshipError"></small>
+                                </div>
+
+                                <div class="modal-actions">
+                                    <button type="button" class="btn btn-secondary" id="cancelContactBtn">Cancel</button>
+                                    <button type="submit" class="btn btn-primary" id="submitContactBtn">Save Contact</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Emergency Type Modal -->
+    <div id="emergencyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Select Emergency Type</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-instructions">Please select the type of emergency you are experiencing:</p>
+                
+                <form id="emergencyForm">
+                    <div class="emergency-types">
+                        <label class="emergency-type-option" data-type="fire">
+                            <input type="radio" name="emergencyType" value="fire" required>
+                            <div class="type-card">
+                                <span class="type-icon">◉</span>
+                                <span class="type-name">Fire</span>
+                            </div>
+                        </label>
+
+                        <label class="emergency-type-option" data-type="police">
+                            <input type="radio" name="emergencyType" value="police" required>
+                            <div class="type-card">
+                                <span class="type-icon">◉</span>
+                                <span class="type-name">Police/Security</span>
+                            </div>
+                        </label>
+
+                        <label class="emergency-type-option" data-type="medical">
+                            <input type="radio" name="emergencyType" value="medical" required>
+                            <div class="type-card">
+                                <span class="type-icon">◉</span>
+                                <span class="type-name">Medical</span>
+                            </div>
+                        </label>
+
+                        <label class="emergency-type-option" data-type="accident">
+                            <input type="radio" name="emergencyType" value="accident" required>
+                            <div class="type-card">
+                                <span class="type-icon">◉</span>
+                                <span class="type-name">Accident</span>
+                            </div>
+                        </label>
+
+                        <label class="emergency-type-option" data-type="personal safety">
+                            <input type="radio" name="emergencyType" value="personal safety" required>
+                            <div class="type-card">
+                                <span class="type-icon">◉</span>
+                                <span class="type-name">Personal Safety</span>
+                            </div>
+                        </label>
+
+                        <label class="emergency-type-option" data-type="other">
+                            <input type="radio" name="emergencyType" value="other" required>
+                            <div class="type-card">
+                                <span class="type-icon">⚠</span>
+                                <span class="type-name">Other</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Location Preview Section (shown after emergency type is selected) -->
+                    <div id="locationPreviewSection" class="location-preview-section" style="display: none;">
+                        <div class="location-header">
+                            <h3>📍 Your Location</h3>
+                            <div class="location-status" id="locationStatus">
+                                <span class="status-loading">Getting your location...</span>
+                            </div>
+                        </div>
+                        
+                        <div id="locationAddress" class="location-address">
+                            <!-- Address will be displayed here -->
+                        </div>
+
+                        <div id="locationMapPreview" class="location-map-preview">
+                            <!-- Map preview will be shown here -->
+                        </div>
+                    </div>
+
+                    <div id="descriptionGroup" class="form-group" style="display: none;">
+                        <label for="description">Please describe the problem:</label>
+                        <textarea id="description" name="description" rows="4" 
+                                  placeholder="Describe your emergency situation..."></textarea>
+                        <small class="error-message" id="descriptionError"></small>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                        <button type="submit" class="btn btn-danger" id="submitEmergencyBtn">Send Emergency Alert</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>Getting your location and sending emergency alert...</p>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="messageContainer" class="message-container"></div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

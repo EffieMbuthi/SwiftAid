@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftAid - Payment History</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/payment.css">
+</head>
+<body class="payment-history-page">
+    <div class="payment-history-container">
+        <div class="payment-history-header">
+            <h1>Payment History</h1>
+            <a href="payment.html" class="btn-new-payment">
+                <span class="icon-plus">+</span>
+                Make New Payment
+            </a>
+        </div>
+
+        <div class="payment-filters">
+            <button class="filter-btn active" data-filter="all">
+                <span class="filter-icon">$</span>
+                All
+            </button>
+            <button class="filter-btn" data-filter="COMPLETED">
+                <span class="filter-icon">✓</span>
+                Completed
+            </button>
+            <button class="filter-btn" data-filter="PENDING">
+                <span class="filter-icon">◷</span>
+                Pending
+            </button>
+            <button class="filter-btn" data-filter="FAILED">
+                <span class="filter-icon">×</span>
+                Failed
+            </button>
+        </div>
+
+        <div id="paymentList" class="payment-list">
+            <div class="empty-state">
+                <div class="empty-state-icon">—</div>
+                <h3>Loading payments...</h3>
+            </div>
+        </div>
+
+        <div class="payment-actions">
+            <a href="dashboard.html" class="btn-back">
+                <span class="icon-arrow">←</span>
+                Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <script src="js/payment-history.js"></script>
+</body>
+</html>
+

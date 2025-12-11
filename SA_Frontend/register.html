@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftAid - Register</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="auth-card">
+            <h1>SwiftAid Registration</h1>
+            <p class="subtitle">Create your account to get started</p>
+
+            <!-- Step 1: Email Input -->
+            <div id="emailStep">
+                <form id="emailForm">
+                    <div class="form-group">
+                        <label for="emailInput">Email *</label>
+                        <input type="email" id="emailInput" name="email" required>
+                        <small class="error-message" id="emailInputError"></small>
+                        <small class="help-text">We'll send you an OTP to verify your email</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="sendOtpBtn">Send OTP</button>
+                </form>
+            </div>
+
+            <!-- Step 2: OTP Verification (hidden initially) -->
+            <div id="otpSection" style="display: none;">
+                <h2>Verify Your Email</h2>
+                <p class="info-text">Please check the console for your OTP code and enter it below:</p>
+                <form id="otpForm">
+                    <div class="form-group">
+                        <label for="otp">OTP Code *</label>
+                        <input type="text" id="otp" name="otp" placeholder="Enter 6-digit OTP" maxlength="6" pattern="[0-9]{6}">
+                        <small class="error-message" id="otpError"></small>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Verify OTP</button>
+                </form>
+            </div>
+
+            <!-- Step 3: Registration Form (hidden initially) -->
+            <div id="registerFormSection" style="display: none;">
+                <h2>Complete Your Registration</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" disabled style="background-color: #f5f5f5;">
+                        <small class="help-text">Email verified</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="accountType">Account Type *</label>
+                        <select id="accountType" name="accountType" required>
+                            <option value="">Select account type</option>
+                            <option value="USER">User (Seeker)</option>
+                            <option value="RESPONDER">Responder</option>
+                        </select>
+                        <small class="error-message" id="accountTypeError"></small>
+                    </div>
+
+                    <div class="form-group" id="certificateCodeGroup" style="display: none;">
+                        <label for="certificateCode">Certificate Code *</label>
+                        <input type="text" id="certificateCode" name="certificateCode" placeholder="Enter certificate code">
+                        <small class="error-message" id="certificateCodeError"></small>
+                        <small class="help-text">Required for responder registration</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                        <small class="error-message" id="firstNameError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Last Name *</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                        <small class="error-message" id="lastNameError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" name="password" required>
+                        <small class="error-message" id="passwordError"></small>
+                        <small class="help-text">Must be at least 8 characters long</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="registerBtn">Complete Registration</button>
+                </form>
+            </div>
+
+            <div class="auth-links">
+                <p>Already have an account? <a href="login.html">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
+

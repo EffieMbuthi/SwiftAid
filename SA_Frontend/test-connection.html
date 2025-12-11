@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Backend Connection Test</title>
+</head>
+<body>
+    <h1>Backend Connection Test</h1>
+    <button onclick="testHealth()">Test Health Endpoint</button>
+    <button onclick="testSendOTP()">Test Send OTP</button>
+    <div id="result" style="margin-top: 20px; padding: 10px; border: 1px solid #ccc;"></div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:8080/api';
+
+        async function testHealth() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Testing health endpoint...';
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/health`, {
+                    method: 'GET',
+                    mode: 'cors'
+                });
+                
+                const data = await response.json();
+                resultDiv.innerHTML = `
+                    <h3 style="color: green;">Health Check: SUCCESS</h3>
+                    <p>Status: ${response.status}</p>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <h3 style="color: red;">Health Check: FAILED</h3>
+                    <p>Error: ${error.message}</p>
+                    <p>Type: ${error.name}</p>
+                `;
+            }
+        }
+
+        async function testSendOTP() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Testing send OTP endpoint...';
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/send-email-otp`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email: 'test@example.com' }),
+                    mode: 'cors'
+                });
+                
+                const data = await response.json();
+                resultDiv.innerHTML = `
+                    <h3 style="color: ${response.ok ? 'green' : 'orange'};">Send OTP: ${response.ok ? 'SUCCESS' : 'ERROR'}</h3>
+                    <p>Status: ${response.status}</p>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <h3 style="color: red;">Send OTP: FAILED</h3>
+                    <p>Error: ${error.message}</p>
+                    <p>Type: ${error.name}</p>
+                    <p>Stack: ${error.stack}</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
+
+
